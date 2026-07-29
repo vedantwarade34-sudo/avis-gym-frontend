@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gym-canvaszip--vedantwarade12.replit.app/sitemap.xml
