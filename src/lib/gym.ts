@@ -18,11 +18,7 @@ export const gym = {
   instagramHandle: "fitnessclub_gym_ngp",
   instagramUrl: "https://www.instagram.com/fitnessclub_gym_ngp/",
   mapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}&destination_place_id=${placeId}`,
-  photoSourceUrl: "https://fitpass.co.in/studio/fitness-club-manish-nagar",
+  mapsEmbedUrl: `https://maps.google.com/maps?q=${mapsQuery}&output=embed`,
 };
 
-export const gymPhotos = {
-  hero: `${import.meta.env.BASE_URL}images/fcg/training-floor.webp`,
-  cardio: `${import.meta.env.BASE_URL}images/fcg/cardio.webp`,
-  strength: `${import.meta.env.BASE_URL}images/fcg/weights.webp`,
-};
+export const gymPhotoBaseUrl = `${import.meta.env.BASE_URL}images/fcg/`;

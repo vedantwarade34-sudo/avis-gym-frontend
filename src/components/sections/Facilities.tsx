@@ -1,41 +1,67 @@
-import { ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
-import { gym, gymPhotos } from "@/lib/gym";
+import { useReducedMotion } from "framer-motion";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { gymPhotoBaseUrl } from "@/lib/gym";
 
-const areas = [
-  { src: gymPhotos.strength, title: "Strength area", alt: "Dumbbell racks and benches at Fitness Club Gym", width: 1100, height: 825 },
-  { src: gymPhotos.cardio, title: "Cardio floor", alt: "Treadmills and cardio equipment at Fitness Club Gym", width: 720, height: 476 },
+const photos = [
+  { file: "strength-room.webp", title: "Strength floor", alt: "Dumbbell racks and mirrors along the strength floor", width: 294, height: 220 },
+  { file: "training-machines.webp", title: "Training machines", alt: "Yellow and black strength machines on the workout floor", width: 294, height: 220 },
+  { file: "dumbbell-rack.webp", title: "Free weights", alt: "Free weights beside a mirrored wall and a motivational sign", width: 195, height: 244 },
+  { file: "cable-training.webp", title: "Cable training", alt: "Gym member using a cable machine", width: 195, height: 196 },
+  { file: "personal-training.webp", title: "Personal training", alt: "Trainer guiding a member through dumbbell curls", width: 243, height: 406 },
 ];
 
+const arrowClass = "static inset-auto size-11 translate-y-0 rounded-none border-white/25 bg-card text-foreground hover:border-brand hover:bg-card hover:text-brand";
+
 export function Facilities() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section id="facilities" className="scroll-mt-16 border-b border-white/10 bg-background py-20 sm:scroll-mt-20 md:py-28">
       <div className="container mx-auto px-6">
-        <div className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
-          <h2 className="font-display text-5xl font-bold uppercase tracking-tight md:text-7xl">Inside the gym</h2>
-          <p className="max-w-sm text-sm leading-relaxed text-foreground/70 sm:text-base">
-            Free weights, cardio machines, air conditioning and on-site parking.
-          </p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
-          {areas.map(({ src, title, alt, width, height }) => (
-            <motion.figure
-              key={title}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="relative isolate aspect-[4/3] overflow-hidden border border-white/10 bg-card"
-            >
-              <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" className="absolute inset-0 -z-20 size-full object-cover" />
-              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
-              <figcaption className="absolute bottom-0 p-5 font-display text-2xl font-bold uppercase tracking-wide sm:p-7 sm:text-3xl">{title}</figcaption>
-            </motion.figure>
-          ))}
-        </div>
-        <a href={gym.photoSourceUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-1 text-xs font-medium text-foreground/65 underline decoration-white/30 underline-offset-4 hover:text-brand">
-          Photos from FITPASS <ArrowUpRight size={13} aria-hidden="true" />
-        </a>
+        <Carousel
+          aria-label="Fitness Club Gym photos"
+          tabIndex={0}
+          opts={{ align: "start", loop: true, duration: reduceMotion ? 0 : 25 }}
+          className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+        >
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-5 md:mb-12">
+            <div>
+              <h2 className="font-display text-5xl font-bold uppercase tracking-tight md:text-7xl">Inside the gym</h2>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-foreground/75 sm:text-base">
+                Free weights, cardio machines, air conditioning and on-site parking.
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <CarouselPrevious className={arrowClass} />
+              <CarouselNext className={arrowClass} />
+            </div>
+          </div>
+          <CarouselContent className="-ml-3 touch-pan-y sm:-ml-4">
+            {photos.map(({ file, title, alt, width, height }, index) => (
+              <CarouselItem key={file} aria-label={`${index + 1} of ${photos.length}`} className="pl-3 sm:basis-1/2 sm:pl-4 lg:basis-1/3">
+                <figure className="overflow-hidden border border-white/10 bg-card">
+                  <img
+                    src={`${gymPhotoBaseUrl}${file}`}
+                    alt={alt}
+                    width={width}
+                    height={height}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className={`aspect-[4/3] w-full bg-black/40 ${width > height ? "object-cover" : "object-contain"}`}
+                  />
+                  <figcaption className="px-4 py-3 font-display text-lg font-bold uppercase tracking-wider sm:text-xl">{title}</figcaption>
+                </figure>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
       </div>
     </section>
   );

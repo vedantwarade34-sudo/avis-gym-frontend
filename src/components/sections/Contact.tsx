@@ -8,6 +8,16 @@ export function Contact() {
       <div className="container mx-auto grid grid-cols-1 items-start gap-10 px-6 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 className="mb-8 font-display text-5xl font-bold uppercase tracking-tight md:text-7xl">Visit FCG</h2>
+          <div className="mb-8 overflow-hidden border border-white/10 bg-card">
+            <iframe
+              title="Google Maps location for Fitness Club Gym, Manish Nagar"
+              src={gym.mapsEmbedUrl}
+              className="block h-60 w-full border-0 sm:h-72"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
           <div className="space-y-7">
             <div className="flex items-start gap-3">
               <MapPin className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />

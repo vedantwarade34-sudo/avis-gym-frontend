@@ -1,7 +1,7 @@
 import { ArrowDown, MapPin, MessageCircle } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { gym, gymPhotos } from "@/lib/gym";
+import { gym, gymPhotoBaseUrl } from "@/lib/gym";
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
@@ -9,11 +9,11 @@ export function Hero() {
   return (
     <section id="top" className="relative isolate flex min-h-[min(820px,100svh)] items-center justify-center overflow-hidden px-5 pb-20 pt-28 sm:px-6 sm:pt-32">
       <img
-        src={gymPhotos.hero}
+        src={`${gymPhotoBaseUrl}strength-room.webp`}
         alt=""
         fetchPriority="high"
-        width="700"
-        height="400"
+        width="294"
+        height="220"
         className="absolute inset-0 -z-20 h-full w-full object-cover object-[56%_center] saturate-[.72]"
       />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,10,10,.72),rgba(10,10,10,.53)_46%,rgba(10,10,10,.96))]" />

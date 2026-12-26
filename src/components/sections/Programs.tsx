@@ -1,11 +1,13 @@
-import { Activity, Dumbbell, Users, UserRoundCheck } from "lucide-react";
+import { Activity, Dumbbell, Flame, HandFist, UserRoundCheck, Zap } from "lucide-react";
 import { motion } from "framer-motion";
 
 const programs = [
   { title: "Strength Training", icon: Dumbbell, description: "Build strength with free weights and resistance machines." },
   { title: "Cardio", icon: Activity, description: "Work on your stamina with treadmills, bikes and elliptical machines." },
   { title: "Personal Training", icon: UserRoundCheck, description: "Get one-on-one guidance on exercise technique and building your routine." },
-  { title: "Group Fitness", icon: Users, description: "Ask the Manish Nagar team for the current Yoga, Zumba and CrossFit class schedule." },
+  { title: "CrossFit", icon: Zap, description: "Build strength and conditioning with varied workouts that combine lifting, bodyweight exercises and cardio." },
+  { title: "HIIT", icon: Flame, description: "Alternate short bursts of high-effort exercise with recovery periods to build stamina." },
+  { title: "Kickboxing", icon: HandFist, description: "Practice punches, kicks and footwork in a full-body workout." },
 ];
 
 export function Programs() {
