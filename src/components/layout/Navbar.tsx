@@ -1,53 +1,40 @@
-import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { gym } from "@/lib/gym";
 
 const sections = [
   { id: "about", label: "About" },
   { id: "programs", label: "Programs" },
   { id: "facilities", label: "Facilities" },
+  { id: "contact", label: "Visit" },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-colors duration-300 border-b border-transparent ${scrolled ? "bg-background border-white/10" : "bg-transparent"}`}>
-      <div className="container mx-auto px-4 sm:px-6 h-24 flex items-center justify-between">
-        <span
-          className="font-display font-bold text-3xl md:text-4xl tracking-tighter text-foreground cursor-pointer"
-          onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}
-        >
-          <span style={{ color: "#8DC63F" }}>AVIS.</span>
-        </span>
-        <div className="flex items-center gap-1 sm:gap-4 lg:gap-10 text-xs md:text-sm uppercase tracking-wide md:tracking-widest font-semibold text-foreground/80 md:text-foreground/70">
+    <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${scrolled ? "border-white/10 bg-background/95 backdrop-blur" : "border-white/10 bg-background/35"}`}>
+      <nav aria-label="Main navigation" className="container mx-auto flex h-16 items-center justify-between gap-2 px-3 sm:h-20 sm:px-6">
+        <a href="#top" aria-label={`${gym.name} home`} className="shrink-0 font-display text-3xl font-bold leading-none tracking-tight text-brand sm:text-4xl">
+          FCG<span className="text-foreground">.</span>
+        </a>
+        <div className="flex items-center text-[0.65rem] font-semibold uppercase tracking-wide text-foreground/85 sm:gap-4 sm:text-xs lg:gap-8">
           {sections.map(({ id, label }) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => scrollTo(id)}
-              className="min-h-11 min-w-11 px-1.5 sm:px-2 lg:px-0 whitespace-nowrap hover:text-foreground transition-colors"
-            >
+            <a key={id} href={`#${id}`} className="inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap px-1.5 transition-colors hover:text-brand sm:px-2">
               {label}
-            </button>
+            </a>
           ))}
         </div>
-        <Button onClick={() => scrollTo("contact")} variant="outline" className="hidden md:flex rounded-none border-foreground/20 text-foreground uppercase tracking-widest hover:bg-foreground hover:text-background h-12 px-8">
-          Join Now
-        </Button>
-      </div>
-    </nav>
+        <a href={gym.whatsappUrl} target="_blank" rel="noopener noreferrer" className="hidden min-h-11 items-center border border-white/30 px-6 text-xs font-bold uppercase tracking-widest transition-colors hover:border-brand hover:text-brand md:inline-flex">
+          Join FCG
+        </a>
+      </nav>
+    </header>
   );
 }

@@ -1,30 +1,24 @@
 import { motion } from "framer-motion";
+import { gym } from "@/lib/gym";
 
 export function About() {
   return (
-    <section id="about" className="py-32 md:py-48 bg-background border-b border-white/5">
+    <section id="about" className="scroll-mt-16 border-b border-white/10 bg-background py-20 sm:scroll-mt-20 md:py-32">
       <div className="container mx-auto px-6">
-        <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="font-display text-5xl md:text-7xl font-bold uppercase tracking-tighter mb-12 text-foreground">
-              Your goals.<br />
-              <span className="text-foreground/40">Our mission.</span>
-            </h2>
-            <div className="space-y-8 text-xl md:text-3xl font-medium leading-tight text-foreground/80">
-              <p>
-                AVIS Fitness Studio is built for everyone — whether you're here to burn calories, build strength, find balance, or just feel alive again. Every class, every session, every rep is designed around you.
-              </p>
-              <p>
-                From high-energy Zumba and Kickboxing to focused Yoga and personal nutrition plans — we bring expertise, energy, and results under one roof. Your transformation starts the moment you walk in.
-              </p>
-            </div>
-          </motion.div>
-        </div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45 }}
+          className="mx-auto grid max-w-6xl gap-7 md:grid-cols-2 md:items-center md:gap-16"
+        >
+          <h2 className="font-display text-5xl font-bold uppercase leading-[1.02] tracking-tight md:text-7xl">
+            Your gym in<br /><span className="text-brand">{gym.neighborhood}.</span>
+          </h2>
+          <p className="max-w-xl text-base leading-relaxed text-foreground/75 sm:text-xl">
+            {gym.name} brings free weights, strength machines and cardio equipment together on Beltarodi Road. Train at your own pace or ask a coach for help building a routine around your goals.
+          </p>
+        </motion.div>
       </div>
     </section>
   );

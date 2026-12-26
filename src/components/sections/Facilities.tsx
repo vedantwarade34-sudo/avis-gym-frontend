@@ -1,49 +1,41 @@
+import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { gym, gymPhotos } from "@/lib/gym";
 
-const images = [
-  { src: "/images/facility-1.png", alt: "Power cage and weight training area", className: "col-span-1 md:col-span-2 aspect-video" },
-  { src: "/images/facility-2.png", alt: "Cardio zone with treadmills", className: "col-span-1 aspect-square" },
-  { src: "/images/facility-3.png", alt: "Strength machines and free weights", className: "col-span-1 aspect-square md:aspect-[4/3] md:mt-[-25%]" }
+const areas = [
+  { src: gymPhotos.strength, title: "Strength area", alt: "Dumbbell racks and benches at Fitness Club Gym", width: 1100, height: 825 },
+  { src: gymPhotos.cardio, title: "Cardio floor", alt: "Treadmills and cardio equipment at Fitness Club Gym", width: 720, height: 476 },
 ];
 
 export function Facilities() {
   return (
-    <section id="facilities" className="py-32 bg-background border-b border-white/5">
+    <section id="facilities" className="scroll-mt-16 border-b border-white/10 bg-background py-20 sm:scroll-mt-20 md:py-28">
       <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-20 flex flex-col md:flex-row md:items-end justify-between gap-8"
-        >
-          <h2 className="font-display text-5xl md:text-7xl font-bold uppercase tracking-tighter text-foreground leading-none">
-            The<br />Armory
-          </h2>
-          <p className="text-foreground/60 uppercase tracking-widest max-w-sm text-sm">
-            A fully equipped studio with free weights, cardio machines, functional training rigs, and dedicated class spaces.
+        <div className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
+          <h2 className="font-display text-5xl font-bold uppercase tracking-tight md:text-7xl">Inside the gym</h2>
+          <p className="max-w-sm text-sm leading-relaxed text-foreground/70 sm:text-base">
+            Free weights, cardio machines, air conditioning and on-site parking.
           </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {images.map((img, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+          {areas.map(({ src, title, alt, width, height }) => (
+            <motion.figure
+              key={title}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: i * 0.1 }}
-              className={`relative overflow-hidden ${img.className}`}
+              transition={{ duration: 0.5 }}
+              className="relative isolate aspect-[4/3] overflow-hidden border border-white/10 bg-card"
             >
-              <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10" />
-              <img 
-                src={img.src} 
-                alt={img.alt} 
-                className="w-full h-full object-cover grayscale contrast-125" 
-              />
-            </motion.div>
+              <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" className="absolute inset-0 -z-20 size-full object-cover" />
+              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
+              <figcaption className="absolute bottom-0 p-5 font-display text-2xl font-bold uppercase tracking-wide sm:p-7 sm:text-3xl">{title}</figcaption>
+            </motion.figure>
           ))}
         </div>
+        <a href={gym.photoSourceUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-1 text-xs font-medium text-foreground/65 underline decoration-white/30 underline-offset-4 hover:text-brand">
+          Photos from FITPASS <ArrowUpRight size={13} aria-hidden="true" />
+        </a>
       </div>
     </section>
   );

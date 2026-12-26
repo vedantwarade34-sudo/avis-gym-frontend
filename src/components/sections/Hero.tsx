@@ -1,58 +1,51 @@
-import { motion } from "framer-motion";
+import { ArrowDown, MapPin, MessageCircle } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { gym, gymPhotos } from "@/lib/gym";
 
 export function Hero() {
-  const scrollToContact = () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section className="relative h-[100dvh] flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-background/80 z-10" />
-        <img src="/images/hero-bg.png" alt="AVIS Fitness Studio Interior" className="w-full h-full object-cover grayscale" />
-      </div>
-      
-      <div className="relative z-10 container mx-auto px-6 flex flex-col items-center justify-center mt-20">
-        <motion.h1 
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="font-display text-8xl md:text-[12rem] lg:text-[16rem] leading-none font-bold tracking-tighter uppercase mb-6 text-center"
-          style={{ color: "#8DC63F" }}
-        >
-          AVIS
-        </motion.h1>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-          className="w-full max-w-2xl h-[1px] bg-foreground/20 mb-10"
-        />
-        <motion.p 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
-          className="text-lg md:text-3xl tracking-[0.3em] uppercase text-foreground/80 mb-16 text-center"
-        >
-          Move. Sweat. Transform.
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8, ease: "easeOut" }}
-          className="flex flex-col items-center"
-        >
-          <Button 
-            onClick={scrollToContact} 
-            size="lg" 
-            className="rounded-none bg-foreground text-background hover:bg-foreground/90 text-lg md:text-xl px-16 h-16 uppercase tracking-[0.2em] font-bold"
-          >
-            Start Training
+    <section id="top" className="relative isolate flex min-h-[min(820px,100svh)] items-center justify-center overflow-hidden px-5 pb-20 pt-28 sm:px-6 sm:pt-32">
+      <img
+        src={gymPhotos.hero}
+        alt=""
+        fetchPriority="high"
+        width="700"
+        height="400"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[56%_center] saturate-[.72]"
+      />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,10,10,.72),rgba(10,10,10,.53)_46%,rgba(10,10,10,.96))]" />
+
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="w-full text-center"
+      >
+        <p className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-foreground/90 sm:text-sm">
+          <MapPin size={16} aria-hidden="true" className="text-brand" />
+          {gym.neighborhood}, Nagpur
+        </p>
+        <h1 className="font-display text-[clamp(3.2rem,10.5vw,9rem)] font-bold uppercase leading-[.94] tracking-tighter">
+          <span className="block">Fitness Club</span>
+          <span className="text-brand">Gym</span>
+        </h1>
+        <p className="mx-auto mb-8 mt-6 max-w-xl text-sm font-medium text-foreground/85 sm:text-lg">
+          Strength training, cardio and personal coaching in Manish Nagar.
+        </p>
+        <div className="flex flex-col items-center justify-center gap-3 min-[480px]:flex-row">
+          <Button asChild className="h-12 rounded-none bg-brand px-7 font-bold uppercase tracking-wider text-background hover:bg-brand/85">
+            <a href={gym.whatsappUrl} target="_blank" rel="noopener noreferrer">
+              <MessageCircle aria-hidden="true" /> Ask about membership
+            </a>
           </Button>
-          <p className="mt-6 text-xs uppercase tracking-[0.25em] text-foreground/40 text-center">
-            Open Mon–Sat · 6:00 AM – 10:30 PM · Sunday Closed
-          </p>
-        </motion.div>
-      </div>
+          <Button asChild variant="outline" className="h-12 rounded-none border-white/40 bg-black/35 px-7 font-bold uppercase tracking-wider text-foreground hover:bg-foreground hover:text-background">
+            <a href="#facilities">Explore the gym <ArrowDown aria-hidden="true" /></a>
+          </Button>
+        </div>
+      </motion.div>
     </section>
   );
 }

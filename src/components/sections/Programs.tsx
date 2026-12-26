@@ -1,83 +1,33 @@
+import { Activity, Dumbbell, Users, UserRoundCheck } from "lucide-react";
 import { motion } from "framer-motion";
 
 const programs = [
-  {
-    title: "HIIT",
-    desc: "High-intensity interval training designed to push your limits, burn fat fast, and build explosive endurance.",
-    num: "01"
-  },
-  {
-    title: "Kickboxing",
-    desc: "Combine martial arts technique with full-body cardio. Build power, agility, and confidence.",
-    num: "02"
-  },
-  {
-    title: "CrossFit",
-    desc: "Functional movements at high intensity. Constantly varied workouts to build strength and conditioning.",
-    num: "03"
-  },
-  {
-    title: "Zumba",
-    desc: "High-energy dance fitness that makes working out feel like a celebration. All levels welcome.",
-    num: "04"
-  },
-  {
-    title: "Personal Training",
-    desc: "One-on-one sessions tailored to your goals. Expert guidance, bespoke programming, real results.",
-    num: "05"
-  },
-  {
-    title: "Yoga Classes",
-    desc: "Build flexibility, strength, and mental clarity. Sessions for all levels from beginner to advanced.",
-    num: "06"
-  },
-  {
-    title: "Weight Training",
-    desc: "Progressive resistance training to build muscle, increase strength, and transform your physique.",
-    num: "07"
-  },
-  {
-    title: "Nutrition Consulting",
-    desc: "Personalised nutrition plans aligned with your fitness goals. Fuel your body the right way.",
-    num: "08"
-  }
+  { title: "Strength Training", icon: Dumbbell, description: "Build strength with free weights and resistance machines." },
+  { title: "Cardio", icon: Activity, description: "Work on your stamina with treadmills, bikes and elliptical machines." },
+  { title: "Personal Training", icon: UserRoundCheck, description: "Get one-on-one guidance on exercise technique and building your routine." },
+  { title: "Group Fitness", icon: Users, description: "Ask the Manish Nagar team for the current Yoga, Zumba and CrossFit class schedule." },
 ];
 
 export function Programs() {
   return (
-    <section id="programs" className="py-32 bg-background border-b border-white/5">
+    <section id="programs" className="scroll-mt-16 border-b border-white/10 bg-background py-20 sm:scroll-mt-20 md:py-28">
       <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-20"
-        >
-          <h2 className="font-display text-5xl md:text-7xl font-bold uppercase tracking-tighter text-foreground">
-            Disciplines
-          </h2>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
-          {programs.map((prog, i) => (
+        <h2 className="mb-10 font-display text-5xl font-bold uppercase tracking-tight md:mb-14 md:text-7xl">Programs</h2>
+        <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
+          {programs.map(({ title, icon: Icon, description }) => (
             <motion.div
-              key={prog.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              key={title}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="group border-t border-foreground/20 pt-8"
+              transition={{ duration: 0.4 }}
+              className="border-t border-white/20 pt-6"
             >
-              <div className="flex items-baseline justify-between mb-6">
-                <h3 className="font-display text-3xl font-bold uppercase tracking-wide text-foreground">
-                  {prog.title}
-                </h3>
-                <span className="font-display text-2xl text-foreground/20 font-bold">{prog.num}</span>
+              <div className="mb-3 flex items-center gap-3">
+                <Icon aria-hidden="true" className="size-6 text-brand" />
+                <h3 className="font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">{title}</h3>
               </div>
-              <p className="text-foreground/70 text-lg leading-relaxed max-w-md">
-                {prog.desc}
-              </p>
+              <p className="max-w-md text-base leading-relaxed text-foreground/70">{description}</p>
             </motion.div>
           ))}
         </div>
